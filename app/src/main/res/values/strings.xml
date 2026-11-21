@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NekoDim</string>
-    <string name="channel_service">Dimmer service</string>
+    <string name="channel_service">Dim service</string>
     <string name="notif_title">NekoDim</string>
     <string name="notif_active">Dim overlay is active</string>
     <string name="notif_paused">Dim is paused</string>
