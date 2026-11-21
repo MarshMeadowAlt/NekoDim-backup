@@ -199,9 +199,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun push(action: String, level: Int? = null) {
-        val i = DimService.command(this, action)
-        level?.let { i.putExtra(DimService.EXTRA_LEVEL, it) }
-        ContextCompat.startForegroundService(this, i)
+        if (level == null) return DimService.safeStart(this, action)
+        val i = DimService.command(this, action).putExtra(DimService.EXTRA_LEVEL, level)
+        runCatching {
+            if (DimService.notificationsAllowed(this)) {
+                ContextCompat.startForegroundService(this, i)
+            } else {
+                startService(i)
+            }
+        }
     }
 
     private fun refresh() = push(DimService.ACTION_REFRESH)

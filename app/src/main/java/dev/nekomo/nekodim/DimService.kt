@@ -27,7 +27,16 @@ class DimService : Service() {
     override fun onCreate() {
         super.onCreate()
         Prefs.init(this)
-        startForeground(NOTIF_ID, buildNotification())
+        // startForeground throws CannotPostForegroundServiceNotificationException
+        // (asynchronously, so uncatchable) on Android 13+ when POST_NOTIFICATIONS
+        // hasn't been granted or the channel is blocked. Without the foreground
+        // notification the service still runs — the user can grant permission
+        // from the app's permission list and restart it.
+        if (notificationsAllowed(this)) {
+            startForeground(NOTIF_ID, buildNotification())
+        } else {
+            android.util.Log.w("DimService", "notifications not allowed; running without FGS notification")
+        }
         if (Prefs.autoLight || Prefs.proximityPause) startSensors()
         if (Prefs.perAppEnabled) startAppMonitor()
         apply()
@@ -46,6 +55,12 @@ class DimService : Service() {
             ACTION_REFRESH -> { /* re-read prefs and reapply */ }
         }
         // Re-check feature toggles in case they changed via Tasker/UI.
+        // Promote to foreground on every start, not just onCreate: a service
+        // first started while notifications were blocked would otherwise stay
+        // background forever even after the permission is granted.
+        if (notificationsAllowed(this)) {
+            startForeground(NOTIF_ID, buildNotification())
+        }
         if (Prefs.autoLight || Prefs.proximityPause) startSensors() else stopSensors()
         if (Prefs.perAppEnabled) startAppMonitor() else stopAppMonitor()
         apply()
@@ -74,10 +89,19 @@ class DimService : Service() {
     private fun overlayAlpha(): Int = (Prefs.level * 255 / 100).coerceAtMost(240)
 
     private fun showOverlay() {
-        val v = overlay ?: View(this).also { view ->
-            wm.addView(view, layoutParams())
-            overlay = view
+        // BadTokenException if SYSTEM_ALERT_WINDOW was never granted (or got
+        // revoked) — e.g. a Tasker/widget broadcast can reach here without the
+        // activity permission flow having run.
+        if (!Settings.canDrawOverlays(this)) {
+            android.util.Log.w("DimService", "overlay permission missing; skipping overlay")
+            return
         }
+        val v = overlay ?: runCatching {
+            View(this).also { view ->
+                wm.addView(view, layoutParams())
+                overlay = view
+            }
+        }.getOrNull() ?: return
         v.setBackgroundColor(Color.argb(overlayAlpha(), Color.red(Prefs.color), Color.green(Prefs.color), Color.blue(Prefs.color)))
     }
 
@@ -192,12 +216,22 @@ class DimService : Service() {
         fun command(context: Context, action: String): Intent =
             Intent(context, DimService::class.java).setAction(action)
 
+        fun notificationsAllowed(context: Context): Boolean =
+            androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
+
         /** FGS starts can throw on Android 12+ from background contexts. */
         fun safeStart(context: Context, action: String) {
             runCatching {
-                androidx.core.content.ContextCompat.startForegroundService(
-                    context, command(context, action)
-                )
+                if (notificationsAllowed(context)) {
+                    androidx.core.content.ContextCompat.startForegroundService(
+                        context, command(context, action)
+                    )
+                } else {
+                    // Plain start: no startForeground() obligation, so no
+                    // ForegroundServiceDidNotStartInTimeException. The service
+                    // just runs without the persistent notification.
+                    context.startService(command(context, action))
+                }
             }
         }
     }
