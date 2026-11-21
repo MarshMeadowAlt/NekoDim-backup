@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NekoDim</string>
+    <string name="channel_service">Dimmer service</string>
+    <string name="notif_title">NekoDim</string>
+    <string name="notif_active">Dim overlay is active</string>
+    <string name="notif_paused">Dim is paused</string>
+    <string name="toggle">Toggle</string>
+    <string name="dim_on">Dim: ON</string>
+    <string name="dim_off">Dim: OFF</string>
+    <string name="enable_dim">Enable dim overlay</string>
+    <string name="dim_level">Dim level</string>
+    <string name="dim_color">Dim color</string>
+    <string name="lower_brightness">Also lower screen brightness</string>
+    <string name="brightness_floor">Brightness while dimmed</string>
+    <string name="auto_light">Auto-dim by ambient light</string>
+    <string name="proximity_pause">Pause when proximity covered</string>
+    <string name="schedule">Schedule</string>
+    <string name="schedule_enable">Enable schedule</string>
+    <string name="time_start">Starts: %1$s</string>
+    <string name="time_end">Ends: %1$s</string>
+    <string name="per_app">Per-app dimming</string>
+    <string name="per_app_switch">Only dim selected apps</string>
+    <string name="per_app_title">Choose apps</string>
+    <string name="manage_apps">Choose apps…</string>
+    <string name="grant_usage_access">Grant Usage Access to detect the foreground app</string>
+    <string name="permissions">Permissions</string>
+    <string name="perm_overlay">Display over other apps</string>
+    <string name="perm_settings">Modify system settings (brightness)</string>
+    <string name="perm_usage">Usage access (per-app dimming)</string>
+    <string name="perm_alarm">Exact alarms (scheduling)</string>
+    <string name="perm_notif">Notifications</string>
+    <string name="granted">Granted</string>
+    <string name="missing">Tap to grant</string>
+    <string name="about">A modern open-source screen dimmer for phones, tablets and Android TV. Works offline — no internet permission.</string>
+    <string name="tasker_hint">Automation: broadcast dev.nekomo.nekodim.TOGGLE / .ON / .OFF / .PAUSE / .RESUME / .STEP_UP / .STEP_DOWN</string>
+</resources>

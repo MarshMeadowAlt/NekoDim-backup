@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:layout_marginBottom="16dp"
+            android:focusable="true" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/enableSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/enable_dim"
+            android:textSize="18sp"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/dim_level"
+            android:layout_marginTop="16dp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/levelSlider"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:valueFrom="0"
+                android:valueTo="100"
+                android:stepSize="1" />
+
+            <TextView
+                android:id="@+id/levelValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="52dp"
+                android:gravity="end"
+                android:text="50%" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/dim_color"
+            android:layout_marginTop="12dp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/colorSwatches"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/brightnessSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/lower_brightness"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/brightness_floor" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/brightnessFloor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:valueFrom="0"
+            android:valueTo="100"
+            android:stepSize="1" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/autoLightSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/auto_light"
+            android:padding="12dp" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/proximitySwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/proximity_pause"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/schedule"
+            android:layout_marginTop="8dp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/scheduleSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/schedule_enable"
+            android:padding="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/startTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="@string/time_start" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/endTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="@string/time_end" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/per_app"
+            android:layout_marginTop="8dp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/perAppSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/per_app_switch"
+            android:padding="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/manageApps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/manage_apps" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/permissions"
+            android:layout_marginTop="16dp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/permOverlay"
+            style="@style/PermRow">
+
+            <TextView
+                style="@style/PermLabel"
+                android:text="@string/perm_overlay" />
+
+            <TextView
+                android:id="@+id/permOverlayStatus"
+                style="@style/PermStatus" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/permSettings"
+            style="@style/PermRow">
+
+            <TextView
+                style="@style/PermLabel"
+                android:text="@string/perm_settings" />
+
+            <TextView
+                android:id="@+id/permSettingsStatus"
+                style="@style/PermStatus" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/permUsage"
+            style="@style/PermRow">
+
+            <TextView
+                style="@style/PermLabel"
+                android:text="@string/perm_usage" />
+
+            <TextView
+                android:id="@+id/permUsageStatus"
+                style="@style/PermStatus" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/permAlarm"
+            style="@style/PermRow">
+
+            <TextView
+                style="@style/PermLabel"
+                android:text="@string/perm_alarm" />
+
+            <TextView
+                android:id="@+id/permAlarmStatus"
+                style="@style/PermStatus" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/permNotif"
+            style="@style/PermRow">
+
+            <TextView
+                style="@style/PermLabel"
+                android:text="@string/perm_notif" />
+
+            <TextView
+                android:id="@+id/permNotifStatus"
+                style="@style/PermStatus" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/about"
+            android:textSize="12sp"
+            android:alpha="0.6" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/tasker_hint"
+            android:textSize="11sp"
+            android:alpha="0.5"
+            android:layout_marginBottom="24dp" />
+    </LinearLayout>
+</ScrollView>
