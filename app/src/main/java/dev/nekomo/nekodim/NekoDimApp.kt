@@ -9,14 +9,15 @@ class NekoDimApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Prefs.init(this)
-        val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(
-            NotificationChannel(
-                CHANNEL_SERVICE,
-                getString(R.string.channel_service),
-                NotificationManager.IMPORTANCE_LOW
-            ).apply { setShowBadge(false) }
-        )
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            getSystemService(NotificationManager::class.java).createNotificationChannel(
+                NotificationChannel(
+                    CHANNEL_SERVICE,
+                    getString(R.string.channel_service),
+                    NotificationManager.IMPORTANCE_LOW
+                ).apply { setShowBadge(false) }
+            )
+        }
     }
 
     companion object {

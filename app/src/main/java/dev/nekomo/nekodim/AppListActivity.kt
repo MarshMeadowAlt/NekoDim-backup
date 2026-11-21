@@ -50,7 +50,7 @@ class AppListActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         Prefs.perAppPackages = selected
-        startForegroundService(DimService.command(this, DimService.ACTION_REFRESH))
+        DimService.safeStart(this, DimService.ACTION_REFRESH)
     }
 
     private inner class Adapter(private val entries: List<AppEntry>) :

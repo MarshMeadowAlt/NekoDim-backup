@@ -10,7 +10,7 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
         Prefs.init(context)
         if (Prefs.enabled) {
-            context.startForegroundService(DimService.command(context, DimService.ACTION_ON))
+            DimService.safeStart(context, DimService.ACTION_ON)
         }
         ScheduleManager.reschedule(context)
     }
@@ -20,6 +20,7 @@ class BootReceiver : BroadcastReceiver() {
 class TaskerReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action ?: return
-        context.startForegroundService(DimService.command(context, action))
+        Prefs.init(context)
+        DimService.safeStart(context, action)
     }
 }

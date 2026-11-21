@@ -56,12 +56,8 @@ object ScheduleManager {
 class ScheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            ACTION_ON -> {
-                context.startForegroundService(DimService.command(context, DimService.ACTION_ON))
-            }
-            ACTION_OFF -> {
-                context.startForegroundService(DimService.command(context, DimService.ACTION_OFF))
-            }
+            ACTION_ON -> DimService.safeStart(context, DimService.ACTION_ON)
+            ACTION_OFF -> DimService.safeStart(context, DimService.ACTION_OFF)
         }
         ScheduleManager.reschedule(context) // re-arm for the next day
     }

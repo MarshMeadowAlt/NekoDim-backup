@@ -58,6 +58,17 @@ class DimService : Service() {
         if (active) showOverlay() else hideOverlay()
         updateBrightness(active)
         updateNotification()
+        updateWidgets()
+    }
+
+    private fun updateWidgets() {
+        runCatching {
+            val mgr = android.appwidget.AppWidgetManager.getInstance(this)
+            val ids = mgr.getAppWidgetIds(
+                android.content.ComponentName(this, NekoDimWidget::class.java)
+            )
+            ids.forEach { NekoDimWidget.update(this, mgr, it) }
+        }
     }
 
     private fun overlayAlpha(): Int = (Prefs.level * 255 / 100).coerceAtMost(240)
@@ -75,10 +86,16 @@ class DimService : Service() {
         overlay = null
     }
 
+    private fun overlayType() =
+        if (android.os.Build.VERSION.SDK_INT >= 26)
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        else
+            @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_SYSTEM_ALERT
+
     private fun layoutParams() = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
         WindowManager.LayoutParams.MATCH_PARENT,
-        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+        overlayType(),
         WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
@@ -174,5 +191,14 @@ class DimService : Service() {
 
         fun command(context: Context, action: String): Intent =
             Intent(context, DimService::class.java).setAction(action)
+
+        /** FGS starts can throw on Android 12+ from background contexts. */
+        fun safeStart(context: Context, action: String) {
+            runCatching {
+                androidx.core.content.ContextCompat.startForegroundService(
+                    context, command(context, action)
+                )
+            }
+        }
     }
 }
