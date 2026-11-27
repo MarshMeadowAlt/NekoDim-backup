@@ -36,8 +36,12 @@ class AppListActivity : AppCompatActivity() {
     private fun launchableApps(): List<AppEntry> {
         val pm = packageManager
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        val flags = PackageManager.MATCH_ALL
-        return pm.queryIntentActivities(intent, flags)
+        val resolved = if (android.os.Build.VERSION.SDK_INT >= 33)
+            pm.queryIntentActivities(intent,
+                PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_ALL.toLong()))
+        else
+            @Suppress("DEPRECATION") pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
+        return resolved
             .mapNotNull { ri ->
                 ri.activityInfo?.applicationInfo?.let { ai ->
                     AppEntry(ai.packageName, ri.loadLabel(pm).toString(), ri.loadIcon(pm))
@@ -49,7 +53,9 @@ class AppListActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        Prefs.perAppPackages = selected
+        // putStringSet keeps a live reference — store a snapshot so the
+        // adapter's ongoing mutations don't bypass SharedPreferences.
+        Prefs.perAppPackages = selected.toSet()
         DimService.safeStart(this, DimService.ACTION_REFRESH)
     }
 

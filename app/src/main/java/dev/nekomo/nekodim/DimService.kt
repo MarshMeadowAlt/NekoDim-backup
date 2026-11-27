@@ -19,8 +19,6 @@ class DimService : Service() {
     private var overlay: View? = null
     private var autoDim: AutoDimManager? = null
     private var appMonitor: AppProfileMonitor? = null
-    private var brightnessApplied = false
-    private var savedBrightness = -1
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -64,6 +62,13 @@ class DimService : Service() {
         if (Prefs.autoLight || Prefs.proximityPause) startSensors() else stopSensors()
         if (Prefs.perAppEnabled) startAppMonitor() else stopAppMonitor()
         apply()
+        // Dim turned off — nothing left to run for. Stop the service (and its
+        // foreground notification) instead of lingering forever as START_STICKY.
+        if (!Prefs.enabled) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
+        }
         return START_STICKY
     }
 
@@ -131,20 +136,23 @@ class DimService : Service() {
     private fun updateBrightness(active: Boolean) {
         if (!Settings.System.canWrite(this)) return
         if (active && Prefs.dimBrightness) {
-            if (!brightnessApplied) {
-                savedBrightness = runCatching {
+            // The original level lives in Prefs, not memory: after a START_STICKY
+            // process restart the already-dimmed value would otherwise be saved
+            // as "original" and disabling would restore the wrong brightness.
+            if (!Prefs.brightnessApplied) {
+                Prefs.savedBrightness = runCatching {
                     Settings.System.getInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS)
                 }.getOrDefault(-1)
-                brightnessApplied = true
+                Prefs.brightnessApplied = true
             }
             val target = (Prefs.brightnessFloor * 255 / 100).coerceIn(1, 255)
             Settings.System.putInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS, target)
-        } else if (brightnessApplied) {
-            if (savedBrightness >= 0) {
-                Settings.System.putInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS, savedBrightness)
+        } else if (Prefs.brightnessApplied) {
+            if (Prefs.savedBrightness >= 0) {
+                Settings.System.putInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS, Prefs.savedBrightness)
             }
-            brightnessApplied = false
-            savedBrightness = -1
+            Prefs.brightnessApplied = false
+            Prefs.savedBrightness = -1
         }
     }
 
@@ -180,7 +188,11 @@ class DimService : Service() {
         return NotificationCompat.Builder(this, NekoDimApp.CHANNEL_SERVICE)
             .setSmallIcon(R.drawable.ic_moon)
             .setContentTitle(getString(R.string.notif_title))
-            .setContentText(getString(if (Prefs.paused) R.string.notif_paused else R.string.notif_active))
+            .setContentText(getString(when {
+                !Prefs.enabled -> R.string.notif_off
+                Prefs.paused -> R.string.notif_paused
+                else -> R.string.notif_active
+            }))
             .setContentIntent(open)
             .addAction(0, getString(R.string.toggle), toggle)
             .setOngoing(true)

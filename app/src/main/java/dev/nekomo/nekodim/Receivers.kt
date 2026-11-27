@@ -20,7 +20,19 @@ class BootReceiver : BroadcastReceiver() {
 class TaskerReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action ?: return
+        // Exported receiver: an explicit intent to this component bypasses the
+        // manifest's intent-filter, so only forward the documented actions —
+        // otherwise any app could drive the service with e.g. SET_LEVEL.
+        if (action !in ACTIONS) return
         Prefs.init(context)
         DimService.safeStart(context, action)
+    }
+
+    private companion object {
+        val ACTIONS = setOf(
+            DimService.ACTION_ON, DimService.ACTION_OFF, DimService.ACTION_TOGGLE,
+            DimService.ACTION_PAUSE, DimService.ACTION_RESUME,
+            DimService.ACTION_STEP_UP, DimService.ACTION_STEP_DOWN,
+        )
     }
 }

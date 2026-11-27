@@ -5,6 +5,7 @@
     <string name="notif_title">NekoDim</string>
     <string name="notif_active">Dim overlay is active</string>
     <string name="notif_paused">Dim is paused</string>
+    <string name="notif_off">Dim is off</string>
     <string name="toggle">Toggle</string>
     <string name="dim_on">Dim: ON</string>
     <string name="dim_off">Dim: OFF</string>

@@ -41,6 +41,17 @@ object Prefs {
         get() = p.getInt("brightness_floor", 10)
         set(v) = p.edit().putInt("brightness_floor", v.coerceIn(0, 100)).apply()
 
+    /** True while system brightness is held at the dim floor. Persisted so a
+     * service restart doesn't re-save the dimmed level as the "original". */
+    var brightnessApplied: Boolean
+        get() = p.getBoolean("brightness_applied", false)
+        set(v) = p.edit().putBoolean("brightness_applied", v).apply()
+
+    /** Pre-dim system brightness (-1 = unknown). See [brightnessApplied]. */
+    var savedBrightness: Int
+        get() = p.getInt("saved_brightness", -1)
+        set(v) = p.edit().putInt("saved_brightness", v).apply()
+
     var autoLight: Boolean
         get() = p.getBoolean("auto_light", false)
         set(v) = p.edit().putBoolean("auto_light", v).apply()
