@@ -1,8 +1,5 @@
-> **Backup/clone of [MarshMeadow/NekoDim](https://github.com/MarshMeadow/NekoDim) — fork of [giraffine/Android-Project](https://github.com/giraffine/Android-Project)** — mirrored copy for archival; development happens on the upstream repo.
-
----
-
 > **Backup/clone of [MarshMeadow/NekoDim](https://github.com/MarshMeadow/NekoDim)** — mirrored copy for archival; development happens on the original repo.
+> **Fork of [giraffine/Android-Project](https://github.com/giraffine/Android-Project)** — this backup mirrors a fork; development happens on the upstream repo.
 
 ---
 
@@ -10,7 +7,6 @@
 
 A modern, open-source screen dimmer for **Android phones, tablets, and Android TV** — rebuilt from the ground up in Kotlin.
 
-Fork of [`giraffine/Android-Project`](https://github.com/giraffine/Android-Project) (Dimmer v3.3.1, 2014) — completely rewritten for modern Android.
 
 ## Features
 
