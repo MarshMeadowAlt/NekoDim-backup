@@ -2,10 +2,6 @@
 
 ---
 
-> **Backup/clone of [MarshMeadow/NekoDim](https://github.com/MarshMeadow/NekoDim)** — mirrored copy for archival; development happens on the original repo.
-
----
-
 # 🌙 NekoDim
 
 A modern, open-source screen dimmer for **Android phones, tablets, and Android TV** — rebuilt from the ground up in Kotlin.
