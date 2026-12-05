@@ -1,3 +1,7 @@
+> **Backup/clone of [MarshMeadow/NekoDim](https://github.com/MarshMeadow/NekoDim) — fork of [giraffine/Android-Project](https://github.com/giraffine/Android-Project)** — mirrored copy for archival; development happens on the upstream repo.
+
+---
+
 > **Backup/clone of [MarshMeadow/NekoDim](https://github.com/MarshMeadow/NekoDim)** — mirrored copy for archival; development happens on the original repo.
 
 ---
